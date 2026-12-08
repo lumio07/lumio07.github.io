@@ -121,19 +121,32 @@
 
       /* ---------- 開場 ---------- */
       .hero { padding: 4.5rem 0 3rem; }
+      .hero-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2.5rem;
+      }
       .hero h1 {
         font-weight: 900;
         font-size: clamp(2.6rem, 8vw, 4.6rem);
         line-height: 1.08;
         letter-spacing: -0.02em;
-        margin: 0 0 1.2rem;
+        margin: 0;
+        flex: 1 1 auto;
       }
       .hero p.lede {
         margin: 0;
-        max-width: 36rem;
+        max-width: 20rem;
+        flex: 0 0 auto;
         color: var(--ink-soft);
         font-size: 1.02rem;
         line-height: 1.8;
+        text-align: right;
+      }
+      @media (max-width: 719px) {
+        .hero-top { flex-direction: column; align-items: flex-start; gap: 1rem; }
+        .hero p.lede { text-align: left; max-width: 36rem; }
       }
       .hero .hero-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.7rem; }
       a.btn {
@@ -364,8 +377,10 @@
 
     <main id="top">
       <section class="hero">
-        <h1>把日子拍下來，<br />慢慢翻。</h1>
-        <p class="lede">這裡是 Lumi 的照片本子，收著他平時拍下的照片——一組一組地放，每組都有名字、日期和一句話。點開任意一張，就能看大圖。</p>
+        <div class="hero-top">
+          <h1>把日子拍下來，<br />慢慢翻。</h1>
+          <p class="lede">這裡是 Lumi 的照片本子</p>
+        </div>
         <div class="hero-actions">
           <a class="btn btn-ghost" href="#photos">看照片</a>
           <a class="btn btn-ghost" href="archive.html">往期照片</a>
