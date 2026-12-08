@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -17,30 +17,31 @@
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
     </style>
     <style>
+      /* ---------- 瑞典排版風格：無襯線大字、大量留白、細線、黑白 + 瑞典藍 ---------- */
       :root {
-        --bg: #f7f6f3;
+        --bg: #f4f3ef;
         --surface: #ffffff;
-        --ink: #1c1a17;
-        --ink-soft: #57534b;
-        --line: #e3ded4;
-        --accent: #b3372a;
+        --ink: #111110;
+        --ink-soft: #6f6b62;
+        --line: #d8d5cb;
+        --accent: #006aa7;
         --accent-ink: #ffffff;
-        --accent-soft: #f6e3df;
-        --shadow: 0 10px 30px rgba(28, 26, 23, 0.10);
-        --header-bg: rgba(247, 246, 243, 0.92);
+        --shadow: 0 1px 0 rgba(17, 17, 16, 0.06);
+        --header-bg: rgba(244, 243, 239, 0.94);
+        --veil: rgba(244, 243, 239, 0.86);
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #161513;
-          --surface: #201e1b;
-          --ink: #f0ece4;
-          --ink-soft: #b3aa9c;
-          --line: #38342e;
-          --accent: #e0685a;
-          --accent-ink: #1c1210;
-          --accent-soft: #3a2320;
-          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-          --header-bg: rgba(22, 21, 19, 0.92);
+          --bg: #131312;
+          --surface: #1c1c1a;
+          --ink: #f2f0eb;
+          --ink-soft: #a39e93;
+          --line: #33332f;
+          --accent: #4da3d1;
+          --accent-ink: #0c1216;
+          --shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+          --header-bg: rgba(19, 19, 18, 0.94);
+          --veil: rgba(19, 19, 18, 0.88);
         }
       }
       * { box-sizing: border-box; }
@@ -49,74 +50,58 @@
         margin: 0;
         background: var(--bg);
         color: var(--ink);
-        font-family: "Noto Sans TC", -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-family: "Noto Sans TC", "Helvetica Neue", Helvetica, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
         line-height: 1.7;
         -webkit-font-smoothing: antialiased;
+        font-feature-settings: "tnum" 1;
       }
-      /* ---------- 網頁背景：最新一組的第一張照片（模糊打底） ---------- */
+
+      /* 網頁背景：最新一組的第一張照片（淡化模糊打底） */
       .page-bg {
         position: fixed;
         inset: 0;
         z-index: -2;
         background-size: cover;
         background-position: center;
-        filter: blur(28px) brightness(0.62) saturate(1.15);
-        transform: scale(1.08);
+        filter: blur(36px) brightness(0.72) saturate(1.05);
+        transform: scale(1.1);
       }
       .page-bg-veil {
         position: fixed;
         inset: 0;
         z-index: -1;
-        background: rgba(247, 246, 243, 0.78);
+        background: var(--veil);
       }
       @media (prefers-color-scheme: dark) {
-        .page-bg { filter: blur(28px) brightness(0.45) saturate(1.1); }
-        .page-bg-veil { background: rgba(22, 21, 19, 0.82); }
+        .page-bg { filter: blur(36px) brightness(0.5) saturate(1.05); }
       }
 
-      /* ---------- 頂部導航 ---------- */
+      /* ---------- 頂部 ---------- */
       header.site-head {
         position: sticky;
         top: 0;
         z-index: 40;
         background: var(--header-bg);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--line);
       }
       .head-inner {
-        max-width: 1080px;
+        max-width: 1200px;
         margin: 0 auto;
-        padding: 0.55rem 1.1rem;
+        padding: 0.9rem 1.5rem;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 0.75rem;
       }
       .brand {
-        font-family: "Noto Serif TC", "Songti TC", serif;
         font-weight: 900;
-        font-size: 1.15rem;
-        letter-spacing: 0.04em;
+        font-size: 1.05rem;
+        letter-spacing: 0.06em;
         color: var(--ink);
         text-decoration: none;
         display: inline-flex;
         align-items: center;
-        gap: 0.55rem;
         min-height: 2.25rem;
-      }
-      .brand .seal {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 1.7rem;
-        height: 1.7rem;
-        border-radius: 0.3rem;
-        background: var(--accent);
-        color: var(--accent-ink);
-        font-size: 0.95rem;
-        font-weight: 900;
-        line-height: 1;
       }
       nav.main-nav { display: flex; align-items: center; gap: 0.4rem; }
       a.nav-link {
@@ -125,66 +110,85 @@
         padding: 0.35rem 0.8rem;
         color: var(--ink-soft);
         text-decoration: none;
-        font-size: 0.95rem;
-        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
       }
-      a.nav-link:hover { color: var(--ink); }
+      a.nav-link:hover { color: var(--accent); }
 
-      main { max-width: 1080px; margin: 0 auto; padding: 0 1.1rem; }
+      main { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
 
       /* ---------- 開場 ---------- */
-      .hero { padding: 3.2rem 0 2.2rem; }
+      .hero { padding: 4.5rem 0 3rem; }
       .hero h1 {
-        font-family: "Noto Serif TC", "Songti TC", serif;
         font-weight: 900;
-        font-size: clamp(2.1rem, 6vw, 3.4rem);
-        line-height: 1.25;
-        margin: 0 0 0.9rem;
-        letter-spacing: 0.02em;
+        font-size: clamp(2.6rem, 8vw, 4.6rem);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        margin: 0 0 1.2rem;
       }
       .hero p.lede {
         margin: 0;
-        max-width: 34rem;
+        max-width: 36rem;
         color: var(--ink-soft);
         font-size: 1.02rem;
+        line-height: 1.8;
       }
-      .hero .hero-actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.7rem; }
+      .hero .hero-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.7rem; }
       a.btn {
         display: inline-flex;
         align-items: center;
         gap: 0.45rem;
-        padding: 0.55rem 1.3rem;
-        border-radius: 999px;
+        padding: 0.6rem 1.4rem;
         text-decoration: none;
         font-weight: 700;
-        font-size: 0.98rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.12em;
       }
-      a.btn-ghost { border: 1.5px solid var(--line); color: var(--ink); background: var(--surface); }
-      a.btn-ghost:hover { border-color: var(--ink-soft); }
-      a.btn svg { width: 1.05rem; height: 1.05rem; flex: none; }
+      a.btn-ghost { border: 1.5px solid var(--ink); color: var(--ink); background: transparent; }
+      a.btn-ghost:hover { background: var(--ink); color: var(--bg); }
 
       /* ---------- 照片組 ---------- */
       section.groups { padding: 0.6rem 0 1rem; }
-      .group { margin-bottom: 3rem; }
-      .group-head { margin-top: 1rem; }
-      .group-head h2 {
-        font-family: "Noto Serif TC", "Songti TC", serif;
+      .group { margin-bottom: 4.5rem; }
+      .archive-month {
+        font-weight: 900;
+        font-size: clamp(1.8rem, 4vw, 2.4rem);
+        letter-spacing: -0.01em;
+        line-height: 1.15;
+        margin: 3.5rem 0 1.8rem;
+        padding-bottom: 0.8rem;
+        border-bottom: 2px solid var(--ink);
+      }
+      .group-head { margin-top: 1.2rem; }
+      .group-kicker {
+        font-size: 0.75rem;
         font-weight: 700;
-        font-size: 1.55rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.5rem;
+      }
+      .group-head h2 {
+        font-weight: 800;
+        font-size: clamp(1.6rem, 4vw, 2.1rem);
         margin: 0;
-        line-height: 1.35;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
       }
       .group-meta {
         display: flex;
         flex-wrap: wrap;
         align-items: baseline;
         gap: 0.4rem 0.9rem;
-        margin-top: 0.3rem;
+        margin-top: 0.5rem;
         color: var(--ink-soft);
         font-size: 0.92rem;
       }
-      .group-date { font-variant-numeric: tabular-nums; letter-spacing: 0.03em; }
-      .group-intro { color: var(--ink-soft); white-space: pre-line; flex: 1 1 100%; margin-top: 0.35rem; line-height: 1.85; max-width: 42rem; }
+      .group-date { font-variant-numeric: tabular-nums; letter-spacing: 0.08em; font-weight: 700; color: var(--ink); }
+      .group-intro { color: var(--ink-soft); white-space: pre-line; flex: 1 1 100%; margin-top: 0.5rem; line-height: 1.9; max-width: 42rem; }
+
       /* ---------- 單張照片查看：一次只顯示一張 ---------- */
       .viewer { position: relative; }
       .viewer-stage {
@@ -194,10 +198,8 @@
         justify-content: center;
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 0.8rem;
-        box-shadow: var(--shadow);
         min-height: 280px;
-        padding: 0.6rem;
+        padding: 1rem;
       }
       button.viewer-photo {
         padding: 0;
@@ -215,7 +217,6 @@
         max-height: min(68vh, 640px);
         object-fit: contain;
         display: block;
-        border-radius: 0.4rem;
       }
       button.viewer-photo:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       .viewer-btn {
@@ -228,52 +229,50 @@
         justify-content: center;
         width: 2.75rem;
         height: 2.75rem;
-        border-radius: 999px;
-        border: 1px solid var(--line);
+        border: 1.5px solid var(--ink);
         background: var(--surface);
         color: var(--ink);
-        box-shadow: var(--shadow);
         cursor: pointer;
         font-size: 1.5rem;
         line-height: 1;
       }
-      .viewer-btn:hover { border-color: var(--ink-soft); }
-      .viewer-btn:disabled { opacity: 0.35; cursor: default; }
-      .viewer-prev { left: 0.7rem; }
-      .viewer-next { right: 0.7rem; }
+      .viewer-btn:hover { background: var(--ink); color: var(--bg); }
+      .viewer-btn:disabled { opacity: 0.3; cursor: default; }
+      .viewer-btn:disabled:hover { background: var(--surface); color: var(--ink); }
+      .viewer-prev { left: 0.8rem; }
+      .viewer-next { right: 0.8rem; }
       .viewer-count {
         text-align: center;
-        margin-top: 0.7rem;
+        margin-top: 0.9rem;
         color: var(--ink-soft);
-        font-size: 0.9rem;
+        font-size: 0.85rem;
+        font-weight: 700;
         font-variant-numeric: tabular-nums;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.18em;
       }
 
       .empty-state {
         border: 1.5px dashed var(--line);
-        border-radius: 1rem;
         padding: 2.6rem 1.4rem;
         text-align: center;
         background: var(--surface);
       }
       .empty-state .big {
-        font-family: "Noto Serif TC", "Songti TC", serif;
         font-size: 1.3rem;
-        font-weight: 700;
+        font-weight: 800;
         margin: 0 0 0.4rem;
       }
       .empty-state p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
 
       /* ---------- 頁腳 ---------- */
       footer.site-foot {
-        border-top: 1px solid var(--line);
+        border-top: 2px solid var(--ink);
         margin-top: 1rem;
       }
       .foot-inner {
-        max-width: 1080px;
+        max-width: 1200px;
         margin: 0 auto;
-        padding: 1.8rem 1.1rem 2.4rem;
+        padding: 2rem 1.5rem 2.6rem;
         display: flex;
         flex-wrap: wrap;
         gap: 1rem 2rem;
@@ -282,14 +281,15 @@
       }
       .foot-contact { max-width: 30rem; }
       .foot-contact .foot-title {
-        font-family: "Noto Serif TC", "Songti TC", serif;
-        font-weight: 700;
-        font-size: 1.05rem;
-        margin: 0 0 0.25rem;
+        font-weight: 800;
+        font-size: 0.78rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        margin: 0 0 0.4rem;
       }
       .foot-contact p { margin: 0; color: var(--ink-soft); font-size: 0.93rem; }
       .foot-contact p strong { color: var(--accent); }
-      .foot-note { width: 100%; color: var(--ink-soft); font-size: 0.85rem; margin: 0; }
+      .foot-note { width: 100%; color: var(--ink-soft); font-size: 0.8rem; letter-spacing: 0.08em; margin: 0; }
 
       /* ---------- 大圖查看 ---------- */
       .lightbox {
@@ -310,7 +310,6 @@
         max-width: 100%;
         max-height: 78vh;
         object-fit: contain;
-        border-radius: 0.4rem;
         box-shadow: 0 20px 60px rgba(0,0,0,0.5);
       }
       .lightbox figcaption { color: #d8d2c6; margin-top: 0.9rem; font-size: 0.95rem; }
@@ -321,8 +320,7 @@
         justify-content: center;
         width: 2.75rem;
         height: 2.75rem;
-        border-radius: 999px;
-        border: 1px solid rgba(255,255,255,0.25);
+        border: 1.5px solid rgba(255,255,255,0.4);
         background: rgba(255,255,255,0.08);
         color: #fff;
         cursor: pointer;
@@ -333,7 +331,7 @@
       .lb-close { top: 1rem; right: 1rem; }
       .lb-prev { left: 0.8rem; top: 50%; transform: translateY(-50%); }
       .lb-next { right: 0.8rem; top: 50%; transform: translateY(-50%); }
-      .lb-count { position: absolute; top: 1.5rem; left: 1.2rem; color: #d8d2c6; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+      .lb-count { position: absolute; top: 1.5rem; left: 1.2rem; color: #d8d2c6; font-size: 0.9rem; font-variant-numeric: tabular-nums; letter-spacing: 0.12em; }
 
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -443,7 +441,7 @@
       function formatDate(iso) {
         var parts = String(iso).split("-");
         if (parts.length !== 3) return iso;
-        return parts[0] + " 年 " + Number(parts[1]) + " 月 " + Number(parts[2]) + " 日";
+        return parts[0] + "." + parts[1] + "." + parts[2];
       }
 
       // 首頁只顯示最新一組；全部照片按年、月排在往期頁（archive.html）
@@ -462,12 +460,16 @@
         emptyState.hidden = false;
       } else {
         var flatIndex = 0;
-        displayGroups.forEach(function (g) {
+        displayGroups.forEach(function (g, gi) {
           var section = document.createElement("article");
           section.className = "group";
 
           var head = document.createElement("div");
           head.className = "group-head";
+          var kicker = document.createElement("div");
+          kicker.className = "group-kicker";
+          kicker.textContent = "N° " + String(gi + 1).padStart(2, "0");
+          head.appendChild(kicker);
           var h2 = document.createElement("h2");
           h2.textContent = g.name;
           var meta = document.createElement("div");
@@ -531,7 +533,7 @@
             var p = photos[curLocal];
             img.src = p.src;
             img.alt = p.alt || g.name;
-            count.textContent = (curLocal + 1) + " / " + photos.length;
+            count.textContent = String(curLocal + 1).padStart(2, "0") + " / " + String(photos.length).padStart(2, "0");
             prevBtn.disabled = curLocal === 0;
             nextBtn.disabled = curLocal === photos.length - 1;
           }
@@ -571,7 +573,7 @@
         if (item.alt) capParts.push(item.alt);
         capParts.push(item.groupName + " · " + formatDate(item.date));
         lbCap.textContent = capParts.join("　");
-        lbCount.textContent = (current + 1) + " / " + flat.length;
+        lbCount.textContent = String(current + 1).padStart(2, "0") + " / " + String(flat.length).padStart(2, "0");
       }
       function openLightbox(idx) {
         current = idx;
