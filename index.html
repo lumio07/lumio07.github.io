@@ -28,7 +28,6 @@
         --accent-ink: #ffffff;
         --shadow: 0 1px 0 rgba(17, 17, 16, 0.06);
         --header-bg: rgba(244, 243, 239, 0.94);
-        --veil: rgba(244, 243, 239, 0.86);
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -41,7 +40,6 @@
           --accent-ink: #0c1216;
           --shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
           --header-bg: rgba(19, 19, 18, 0.94);
-          --veil: rgba(19, 19, 18, 0.88);
         }
       }
       * { box-sizing: border-box; }
@@ -54,26 +52,6 @@
         line-height: 1.7;
         -webkit-font-smoothing: antialiased;
         font-feature-settings: "tnum" 1;
-      }
-
-      /* 網頁背景：最新一組的第一張照片（淡化模糊打底） */
-      .page-bg {
-        position: fixed;
-        inset: 0;
-        z-index: -2;
-        background-size: cover;
-        background-position: center;
-        filter: blur(36px) brightness(0.72) saturate(1.05);
-        transform: scale(1.1);
-      }
-      .page-bg-veil {
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        background: var(--veil);
-      }
-      @media (prefers-color-scheme: dark) {
-        .page-bg { filter: blur(36px) brightness(0.5) saturate(1.05); }
       }
 
       /* ---------- 頂部 ---------- */
@@ -120,7 +98,25 @@
       main { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
 
       /* ---------- 開場 ---------- */
-      .hero { padding: 4.5rem 0 3rem; }
+      /* Banner：通欄背景圖，自動用最新一組的第一張照片 */
+      .hero {
+        position: relative;
+        margin-left: calc(50% - 50vw);
+        margin-right: calc(50% - 50vw);
+        padding: 5rem max(1.5rem, calc(50vw - 600px + 1.5rem)) 3.5rem;
+        background-size: cover;
+        background-position: center;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(244, 243, 239, 0.82);
+      }
+      .hero > * { position: relative; z-index: 1; }
+      @media (prefers-color-scheme: dark) {
+        .hero::before { background: rgba(19, 19, 18, 0.85); }
+      }
       .hero-top {
         display: flex;
         align-items: center;
@@ -363,8 +359,6 @@
     </style>
   </head>
   <body>
-    <div class="page-bg" id="page-bg" aria-hidden="true"></div>
-    <div class="page-bg-veil" aria-hidden="true"></div>
     <header class="site-head">
       <div class="head-inner">
         <a class="brand" href="#top">lumi的照相本子</a>
@@ -376,7 +370,7 @@
     </header>
 
     <main id="top">
-      <section class="hero">
+      <section class="hero" id="hero">
         <div class="hero-top">
           <h1>把日子拍下來，<br />慢慢翻。</h1>
           <p class="lede">這裡是 Lumi 的照片本子</p>
@@ -455,13 +449,14 @@
       var root = document.getElementById("groups-root");
       var emptyState = document.getElementById("empty-state");
 
-      // 網頁背景：用最新一組（最近一次更新）的第一張照片
-      (function setPageBackground() {
+      // Banner 背景：自動用最新一組（最近一次更新）的第一張照片
+      // 以後每加一組新照片，banner 就自動換成那組的第一張，不用手動改
+      (function setHeroBackground() {
         var latest = GROUPS[GROUPS.length - 1];
         var first = latest && latest.photos && latest.photos[0];
         if (!first) return;
-        var bg = document.getElementById("page-bg");
-        if (bg) bg.style.backgroundImage = "url('" + first.src + "')";
+        var hero = document.getElementById("hero");
+        if (hero) hero.style.backgroundImage = "url('" + first.src + "')";
       })();
 
       function formatDate(iso) {
