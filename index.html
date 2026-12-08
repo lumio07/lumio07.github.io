@@ -348,6 +348,7 @@
         <a class="brand" href="#top">lumi的照相本子</a>
         <nav class="main-nav" aria-label="主導航">
           <a class="nav-link" href="#photos">照片</a>
+          <a class="nav-link" href="archive.html">往期照片</a>
         </nav>
       </div>
     </header>
@@ -358,6 +359,7 @@
         <p class="lede">這裡是 Lumi 的照片本子，收著他平時拍下的照片——一組一組地放，每組都有名字、日期和一句話。點開任意一張，就能看大圖。</p>
         <div class="hero-actions">
           <a class="btn btn-ghost" href="#photos">看照片</a>
+          <a class="btn btn-ghost" href="archive.html">往期照片</a>
         </div>
       </section>
 
@@ -444,19 +446,23 @@
         return parts[0] + " 年 " + Number(parts[1]) + " 月 " + Number(parts[2]) + " 日";
       }
 
-      // 把所有照片攤平成一個列表，供大圖查看時前後翻頁
+      // 首頁只顯示最新一組；全部照片按年、月排在往期頁（archive.html）
+      function byDateDesc(a, b) { return String(b.date).localeCompare(String(a.date)); }
+      var displayGroups = GROUPS.slice().sort(byDateDesc).slice(0, 1);
+
+      // 把顯示的照片攤平成一個列表，供大圖查看時前後翻頁
       var flat = [];
-      GROUPS.forEach(function (g, gi) {
+      displayGroups.forEach(function (g, gi) {
         (g.photos || []).forEach(function (p) {
           flat.push({ src: p.src, alt: p.alt || "", groupName: g.name, date: g.date });
         });
       });
 
-      if (!GROUPS.length || !flat.length) {
+      if (!displayGroups.length || !flat.length) {
         emptyState.hidden = false;
       } else {
         var flatIndex = 0;
-        GROUPS.forEach(function (g) {
+        displayGroups.forEach(function (g) {
           var section = document.createElement("article");
           section.className = "group";
 
