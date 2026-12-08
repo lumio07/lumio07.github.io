@@ -241,6 +241,17 @@
       .viewer-btn:disabled:hover { background: var(--surface); color: var(--ink); }
       .viewer-prev { left: 0.8rem; }
       .viewer-next { right: 0.8rem; }
+      /* ---------- 防下載：禁止右鍵、長按保存、拖拽 ---------- */
+      img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+      .viewer-stage, .lightbox { -webkit-user-select: none; user-select: none; }
+      button.viewer-photo img { pointer-events: none; }
+      .viewer-note {
+        text-align: center;
+        margin-top: 0.55rem;
+        color: var(--ink-soft);
+        font-size: 0.78rem;
+        letter-spacing: 0.18em;
+      }
       .viewer-count {
         text-align: center;
         margin-top: 0.9rem;
@@ -376,7 +387,7 @@
           <p class="foot-title">聯繫我</p>
           <p>想聯繫 <strong>Lumi</strong>，可以通過他的助手<strong>小七</strong>找到他。</p>
         </div>
-        <p class="foot-note">lumi的照相本子 · 照片 © Lumi</p>
+        <p class="foot-note">lumi的照相本子 · 照片 © Lumi · 未經允許，不得下載、轉載</p>
       </div>
     </footer>
 
@@ -386,7 +397,7 @@
       <button class="lb-btn lb-prev" id="lb-prev" aria-label="上一張">‹</button>
       <button class="lb-btn lb-next" id="lb-next" aria-label="下一張">›</button>
       <figure>
-        <img id="lb-img" alt="" />
+        <img id="lb-img" alt="" draggable="false" />
         <figcaption id="lb-cap"></figcaption>
       </figure>
     </div>
@@ -534,6 +545,11 @@
           count.className = "viewer-count";
           viewer.appendChild(count);
 
+          var note = document.createElement("div");
+          note.className = "viewer-note";
+          note.textContent = "照片 © LUMI · 未經允許，不得下載、轉載";
+          viewer.appendChild(note);
+
           var curLocal = 0;
           photoBtn.addEventListener("click", function () { openLightbox(startIdx + curLocal); });
           function show(n) {
@@ -564,6 +580,11 @@
           root.appendChild(section);
         });
       }
+
+      // 防下載：圖片、看圖區域禁止右鍵選單
+      document.addEventListener("contextmenu", function (e) {
+        if (e.target && e.target.closest && e.target.closest("img, .viewer-stage, .lightbox")) e.preventDefault();
+      });
 
       // ---------- 大圖查看 ----------
       var lightbox = document.getElementById("lightbox");
