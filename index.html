@@ -100,13 +100,20 @@
       /* ---------- 開場 ---------- */
       /* Banner：通欄背景圖，自動用最新一組的第一張照片 */
       .hero {
-        position: relative;
-        margin-left: calc(50% - 50vw);
-        margin-right: calc(50% - 50vw);
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin: 0;
         padding: 5rem max(1.5rem, calc(50vw - 600px + 1.5rem)) 3.5rem;
         background-size: cover;
         background-position: center;
+        cursor: pointer;
+        transition: opacity 0.45s ease, visibility 0.45s ease;
       }
+      .hero.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
       .hero::before {
         content: "";
         position: absolute;
@@ -143,6 +150,8 @@
       .hero-rule { width: 4rem; height: 1px; background: var(--ink); margin-top: 2rem; }
       .foot-notice { width: 100%; color: var(--ink-soft); font-size: 0.8rem; letter-spacing: 0.08em; line-height: 1.8; margin: 0; }
       .hero .hero-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: flex-end; }
+      .hero-enter { margin-top: 3rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.35em; color: var(--ink); animation: hero-enter-pulse 2s ease-in-out infinite; }
+      @keyframes hero-enter-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
       a.btn {
         display: inline-flex;
         align-items: center;
@@ -380,10 +389,7 @@
       <section class="hero" id="hero">
         <h1><span class="hero-kicker">This is</span><span class="hero-title"><span class="hero-name">Lumi's</span>…</span></h1>
         <div class="hero-rule"></div>
-        <div class="hero-actions">
-          <a class="btn btn-ghost" href="#photos">看照片</a>
-          <a class="btn btn-ghost" href="archive.html">往期照片</a>
-        </div>
+        <p class="hero-enter">點一下進入</p>
       </section>
 
       <section class="groups" id="photos" aria-label="照片">
@@ -464,6 +470,24 @@
         if (!first) return;
         var hero = document.getElementById("hero");
         if (hero) hero.style.backgroundImage = "url('" + first.src + "')";
+      })();
+
+      // 首頁開場 banner：點一下進入，同一瀏覽階段內不再出現
+      (function () {
+        var hero = document.getElementById("hero");
+        if (!hero) return;
+        var entered = null;
+        try { entered = sessionStorage.getItem("lumi-entered"); } catch (e) {}
+        if (entered) {
+          hero.classList.add("hidden");
+          return;
+        }
+        document.body.style.overflow = "hidden";
+        hero.addEventListener("click", function () {
+          hero.classList.add("hidden");
+          document.body.style.overflow = "";
+          try { sessionStorage.setItem("lumi-entered", "1"); } catch (e) {}
+        });
       })();
 
       function formatDate(iso) {
