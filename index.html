@@ -214,6 +214,8 @@
       }
       .group-date { font-variant-numeric: tabular-nums; letter-spacing: 0.08em; font-weight: 700; color: var(--ink); }
       .group-intro { color: var(--ink-soft); white-space: pre-line; flex: 1 1 100%; margin-top: 0.5rem; line-height: 1.9; max-width: 42rem; }
+      .group-next { display: inline-block; margin-top: 1.5rem; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.15em; color: var(--ink); text-decoration: none; }
+      .group-next:hover { color: var(--accent); }
 
       /* ---------- 單張照片查看：一次只顯示一張 ---------- */
       .viewer { position: relative; }
@@ -515,6 +517,7 @@
         displayGroups.forEach(function (g, gi) {
           var section = document.createElement("article");
           section.className = "group";
+          section.id = "group-" + (gi + 1);
 
           var head = document.createElement("div");
           head.className = "group-head";
@@ -541,6 +544,13 @@
           if (g.intro) meta.appendChild(intro);
           head.appendChild(h2);
           head.appendChild(meta);
+          if (GROUPS.length > 1) {
+            var nextPost = document.createElement("a");
+            nextPost.className = "group-next";
+            nextPost.href = "archive.html#group-2";
+            nextPost.textContent = "下一篇 ›";
+            head.appendChild(nextPost);
+          }
 
           var photos = g.photos || [];
           var startIdx = flatIndex;
