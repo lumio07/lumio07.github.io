@@ -464,11 +464,18 @@
       var root = document.getElementById("groups-root");
       var emptyState = document.getElementById("empty-state");
 
-      // Banner 背景：自動用最新一組（最近一次更新）的第一張照片
-      // 以後每加一組新照片，banner 就自動換成那組的第一張，不用手動改
+      // 首頁一次只顯示一組；?g=N 看第 N 新的一組（下一篇就這樣跳）
+      function byDateDesc(a, b) { return String(b.date).localeCompare(String(a.date)); }
+      var sortedGroups = GROUPS.slice().sort(byDateDesc);
+      var gParam = 0;
+      try { gParam = parseInt(new URLSearchParams(location.search).get("g"), 10) || 0; } catch (e) {}
+      var gIndex = (gParam >= 1 && gParam <= sortedGroups.length) ? gParam - 1 : 0;
+      var displayGroups = sortedGroups.slice(gIndex, gIndex + 1);
+
+      // Banner 背景：自動用當前顯示這組的第一張照片
       (function setHeroBackground() {
-        var latest = GROUPS[GROUPS.length - 1];
-        var first = latest && latest.photos && latest.photos[0];
+        var shown = displayGroups[0];
+        var first = shown && shown.photos && shown.photos[0];
         if (!first) return;
         var hero = document.getElementById("hero");
         if (hero) hero.style.backgroundImage = "url('" + first.src + "')";
@@ -498,9 +505,7 @@
         return parts[0] + "." + parts[1] + "." + parts[2];
       }
 
-      // 首頁只顯示最新一組；全部照片按年、月排在往期頁（archive.html）
-      function byDateDesc(a, b) { return String(b.date).localeCompare(String(a.date)); }
-      var displayGroups = GROUPS.slice().sort(byDateDesc).slice(0, 1);
+      // 全部照片按年、月排在往期頁（archive.html），只有點「往期照片」才去那裡
 
       // 把顯示的照片攤平成一個列表，供大圖查看時前後翻頁
       var flat = [];
@@ -523,7 +528,7 @@
           head.className = "group-head";
           var kicker = document.createElement("div");
           kicker.className = "group-kicker";
-          kicker.textContent = "N° " + String(gi + 1).padStart(2, "0");
+          kicker.textContent = "N° " + String(gIndex + gi + 1).padStart(2, "0");
           head.appendChild(kicker);
           var h2 = document.createElement("h2");
           h2.textContent = g.name;
@@ -544,10 +549,10 @@
           if (g.intro) meta.appendChild(intro);
           head.appendChild(h2);
           head.appendChild(meta);
-          if (GROUPS.length > 1) {
+          if (gIndex + 1 < sortedGroups.length) {
             var nextPost = document.createElement("a");
             nextPost.className = "group-next";
-            nextPost.href = "archive.html#group-2";
+            nextPost.href = "index.html?g=" + (gIndex + 2);
             nextPost.textContent = "下一篇 ›";
             head.appendChild(nextPost);
           }
