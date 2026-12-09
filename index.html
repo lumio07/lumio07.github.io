@@ -219,6 +219,10 @@
 
       /* ---------- 單張照片查看：一次只顯示一張 ---------- */
       .viewer { position: relative; }
+      .viewer-loading { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 0.85rem; letter-spacing: 0.25em; color: var(--ink-soft); pointer-events: none; }
+      .viewer.loading .viewer-loading { display: block; }
+      .viewer-stage img { transition: opacity 0.25s ease; }
+      .viewer.loading .viewer-stage img { opacity: 0.25; }
       .viewer-stage {
         position: relative;
         display: flex;
@@ -592,12 +596,24 @@
           var count = document.createElement("div");
           count.className = "viewer-count";
           viewer.appendChild(count);
+          var loading = document.createElement("div");
+          loading.className = "viewer-loading";
+          loading.textContent = "載入中…";
+          viewer.appendChild(loading);
 
           var curLocal = 0;
           photoBtn.addEventListener("click", function () { openLightbox(startIdx + curLocal); });
+          function preload(i) {
+            if (i < 0 || i >= photos.length) return;
+            var im = new Image();
+            im.src = photos[i].src;
+          }
           function show(n) {
             curLocal = Math.max(0, Math.min(photos.length - 1, n));
             var p = photos[curLocal];
+            viewer.classList.add("loading");
+            img.onload = function () { viewer.classList.remove("loading"); preload(curLocal + 1); preload(curLocal - 1); };
+            img.onerror = function () { viewer.classList.remove("loading"); };
             img.src = p.src;
             img.alt = p.alt || g.name;
             count.textContent = String(curLocal + 1).padStart(2, "0") + " / " + String(photos.length).padStart(2, "0");
@@ -640,6 +656,8 @@
         var item = flat[current];
         if (!item) return;
         lbImg.src = item.src;
+        var nx = flat[current + 1]; if (nx) { var a = new Image(); a.src = nx.src; }
+        var pv = flat[current - 1]; if (pv) { var b = new Image(); b.src = pv.src; }
         lbImg.alt = item.alt || "";
         var capParts = [];
         if (item.alt) capParts.push(item.alt);
