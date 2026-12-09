@@ -148,6 +148,16 @@
       /* ---------- 照片組 ---------- */
       section.groups { padding: 0.6rem 0 1rem; }
       .group { margin-bottom: 4.5rem; }
+      /* 寬屏：圖片左、文字右，同一版面；窄屏（手機）保持上下，避免字太小 */
+      @media (min-width: 860px) {
+        .group {
+          display: grid;
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          gap: 2rem 3rem;
+          align-items: center;
+        }
+        .group-head { margin-top: 0; }
+      }
       .archive-month {
         font-weight: 900;
         font-size: clamp(1.8rem, 4vw, 2.4rem);
