@@ -124,13 +124,6 @@
         letter-spacing: -0.02em;
         margin: 0 0 1.2rem;
       }
-      .hero p.lede {
-        margin: 0;
-        max-width: 36rem;
-        color: var(--ink-soft);
-        font-size: 1.02rem;
-        line-height: 1.8;
-      }
       .hero .hero-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: flex-end; }
       a.btn {
         display: inline-flex;
@@ -158,6 +151,20 @@
         }
         .group-head { margin-top: 0; }
       }
+      .archive-year {
+        font-weight: 900;
+        font-size: clamp(2.2rem, 5vw, 3rem);
+        letter-spacing: -0.01em;
+        line-height: 1.15;
+        margin: 3.5rem 0 0.4rem;
+      }
+      .archive-year + .archive-month { margin-top: 1rem; }
+      .year-nav { margin-top: 1.2rem; display: flex; flex-direction: column; gap: 0.9rem; }
+      .year-nav .year-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; }
+      .year-nav a { text-decoration: none; color: var(--ink); }
+      .year-nav a:hover { color: var(--accent); }
+      .year-nav .year-link { font-weight: 800; font-size: 1.35rem; letter-spacing: 0.02em; }
+      .year-nav .month-link { font-size: 0.95rem; color: var(--ink-soft); }
       .archive-month {
         font-weight: 900;
         font-size: clamp(1.8rem, 4vw, 2.4rem);
@@ -371,7 +378,7 @@
     <main id="top">
       <section class="hero" id="hero">
         <h1>往期照片</h1>
-        <p class="lede">按年份、月份整理好的照片，都在這裡。</p>
+        <nav class="year-nav" id="year-nav" aria-label="年份"></nav>
         <div class="hero-actions">
           <a class="btn btn-ghost" href="index.html">回首頁</a>
         </div>
@@ -474,18 +481,60 @@
         });
       });
 
+      // 往期頁頂部：年份目錄，年份下面是月份（按照片自動生成，有照片的年份才出現）
+      (function buildYearNav() {
+        var nav = document.getElementById("year-nav");
+        if (!nav) return;
+        var years = {};
+        displayGroups.forEach(function (g) {
+          var ym = String(g.date).slice(0, 7);
+          var y = ym.split("-")[0];
+          var m = ym.split("-")[1];
+          if (!years[y]) years[y] = [];
+          if (years[y].indexOf(m) === -1) years[y].push(m);
+        });
+        Object.keys(years).sort().reverse().forEach(function (y) {
+          var item = document.createElement("div");
+          item.className = "year-item";
+          var yl = document.createElement("a");
+          yl.className = "year-link";
+          yl.href = "#year-" + y;
+          yl.textContent = y;
+          item.appendChild(yl);
+          years[y].sort().reverse().forEach(function (m) {
+            var ml = document.createElement("a");
+            ml.className = "month-link";
+            ml.href = "#ym-" + y + "-" + m;
+            ml.textContent = Number(m) + "月";
+            item.appendChild(ml);
+          });
+          nav.appendChild(item);
+        });
+      })();
+
       if (!displayGroups.length || !flat.length) {
         emptyState.hidden = false;
       } else {
         var flatIndex = 0;
         var lastYm = "";
+        var lastY = "";
         displayGroups.forEach(function (g, gi) {
           var ym = String(g.date).slice(0, 7);
+          var y = ym.split("-")[0];
+          if (y !== lastY) {
+            lastY = y;
+            var yh = document.createElement("h2");
+            yh.className = "archive-year";
+            yh.id = "year-" + y;
+            yh.textContent = y;
+            root.appendChild(yh);
+          }
           if (ym !== lastYm) {
             lastYm = ym;
             var mh = document.createElement("h3");
             mh.className = "archive-month";
-            mh.textContent = ym.split("-")[0] + "." + ym.split("-")[1];
+            mh.id = "ym-" + ym;
+            mh.textContent = ym.split("-")[1] + "月";
             root.appendChild(mh);
           }
           var section = document.createElement("article");
