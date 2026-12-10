@@ -490,10 +490,16 @@
       var gIndex = (gParam >= 1 && gParam <= sortedGroups.length) ? gParam - 1 : 0;
       var displayGroups = sortedGroups.slice(gIndex, gIndex + 1);
 
-      // Banner 背景：自動用當前顯示這組的第一張照片
+      // banner 目前展示哪一組：存在 sessionStorage 裡，點「首頁」回到 banner 時往下輪一組。
+      var bannerIdx = gIndex;
+      try { var storedBanner = sessionStorage.getItem("lumi-banner"); if (storedBanner !== null) { var sb = parseInt(storedBanner, 10); if (!isNaN(sb) && sb >= 0 && sb < sortedGroups.length) bannerIdx = sb; } } catch (e) {}
+      var enteredYet = null; try { enteredYet = sessionStorage.getItem("lumi-entered"); } catch (e) {}
+      if (!enteredYet && bannerIdx !== gIndex) { gIndex = bannerIdx; displayGroups = sortedGroups.slice(gIndex, gIndex + 1); }
+
+      // Banner 背景：用 banner 組的第一張照片（點「首頁」回到 banner 時會輪換）
       (function setHeroBackground() {
-        var shown = displayGroups[0];
-        var first = shown && shown.photos && shown.photos[0];
+        var bannerGroup = sortedGroups[bannerIdx] || sortedGroups[0];
+        var first = bannerGroup && bannerGroup.photos && bannerGroup.photos[0];
         if (!first) return;
         var hero = document.getElementById("hero");
         if (hero) hero.style.backgroundImage = "url('" + first.src + "')";
@@ -523,11 +529,11 @@
         return parts[0] + "." + parts[1] + "." + parts[2];
       }
 
-      // Banner 最新一組一行小字：自動取日期最新的一組
+      // Banner 一行小字：顯示 banner 那一組（點「首頁」輪換時跟著換），只有最新一組才加「最新 · 」
       (function () {
         var latestEl = document.getElementById("hero-latest");
-        var latestGroup = sortedGroups[0];
-        if (latestEl && latestGroup) { latestEl.textContent = "最新 · " + latestGroup.name + " — " + formatDate(latestGroup.date) + " · " + (latestGroup.photos || []).length + " 張"; }
+        var bannerGroup = sortedGroups[bannerIdx] || sortedGroups[0];
+        if (latestEl && bannerGroup) { latestEl.textContent = (bannerIdx === 0 ? "最新 · " : "") + bannerGroup.name + " — " + formatDate(bannerGroup.date) + " · " + (bannerGroup.photos || []).length + " 張"; }
       })();
 
       // 全部照片按年、月排在往期頁（archive.html），只有點「往期照片」才去那裡
@@ -722,7 +728,7 @@
         if (v) v.style.display = "block";
       }
       // 點「首頁」回首頁時，清掉「已進入」標記，橫幅重新出現
-      (function () { var links = document.querySelectorAll(".home-link"); for (var i = 0; i < links.length; i++) { links[i].addEventListener("click", function (ev) { if (typeof sortedGroups !== "undefined" && sortedGroups.length) { ev.preventDefault(); try { sessionStorage.setItem("lumi-entered", "1"); } catch (e) {} var next = (gIndex + 1) % sortedGroups.length; location.href = "index.html?g=" + (next + 1); } else { try { sessionStorage.removeItem("lumi-entered"); } catch (e) {} } }); } })();
+      (function () { var links = document.querySelectorAll(".home-link"); for (var i = 0; i < links.length; i++) { links[i].addEventListener("click", function (ev) { if (typeof sortedGroups !== "undefined" && sortedGroups.length) { ev.preventDefault(); var cur = (typeof bannerIdx !== "undefined") ? bannerIdx : gIndex; var next = (cur + 1) % sortedGroups.length; try { sessionStorage.setItem("lumi-banner", String(next)); sessionStorage.removeItem("lumi-entered"); } catch (e) {} location.href = "index.html?g=" + (next + 1); } else { try { sessionStorage.removeItem("lumi-entered"); sessionStorage.removeItem("lumi-banner"); } catch (e) {} } }); } })();
       // 觸控裝置上點一下信封先顯示打招呼，再點一下才寫信
       (function () {
         var mail = document.querySelector(".mail-icon");

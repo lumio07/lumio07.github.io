@@ -733,7 +733,7 @@
         if (v) v.style.display = "block";
       }
       // 點「首頁」/「回首頁」回首頁時，清掉「已進入」標記，橫幅重新出現
-      (function () { var links = document.querySelectorAll(".home-link"); for (var i = 0; i < links.length; i++) { links[i].addEventListener("click", function () { try { sessionStorage.removeItem("lumi-entered"); } catch (e) {} }); } })();
+      (function () { var links = document.querySelectorAll(".home-link"); for (var i = 0; i < links.length; i++) { links[i].addEventListener("click", function () { try { sessionStorage.removeItem("lumi-entered"); sessionStorage.removeItem("lumi-banner"); } catch (e) {} }); } })();
       // 觸控裝置上點一下信封先顯示打招呼，再點一下才寫信
       (function () {
         var mail = document.querySelector(".mail-icon");
