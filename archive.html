@@ -489,8 +489,8 @@
       }
 
       // 首頁只顯示最新一組；全部照片按年、月排在往期頁（archive.html）
-      function byDateDesc(a, b) { return String(b.date).localeCompare(String(a.date)); }
-      var displayGroups = GROUPS.slice().sort(byDateDesc);
+      // 組內順序按加入順序（最近加入的在前），與首頁一致
+      var displayGroups = GROUPS.slice().reverse();
 
       // 把顯示的照片攤平成一個列表，供大圖查看時前後翻頁
       var flat = [];

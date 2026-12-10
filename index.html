@@ -482,9 +482,9 @@
       var root = document.getElementById("groups-root");
       var emptyState = document.getElementById("empty-state");
 
-      // 首頁一次只顯示一組；?g=N 看第 N 新的一組（下一篇就這樣跳）
-      function byDateDesc(a, b) { return String(b.date).localeCompare(String(a.date)); }
-      var sortedGroups = GROUPS.slice().sort(byDateDesc);
+      // 首頁一次只顯示一組；?g=N 看加入順序第 N 組（下一篇就這樣跳）
+      // 排序按加入順序：GROUPS 陣列本身即加入順序，最近加入的排第一（舊照片也一樣）
+      var sortedGroups = GROUPS.slice().reverse();
       var gParam = 0;
       try { gParam = parseInt(new URLSearchParams(location.search).get("g"), 10) || 0; } catch (e) {}
       var gIndex = (gParam >= 1 && gParam <= sortedGroups.length) ? gParam - 1 : 0;
@@ -722,7 +722,7 @@
         if (v) v.style.display = "block";
       }
       // 點「首頁」回首頁時，清掉「已進入」標記，橫幅重新出現
-      (function () { var links = document.querySelectorAll(".home-link"); for (var i = 0; i < links.length; i++) { links[i].addEventListener("click", function () { try { sessionStorage.removeItem("lumi-entered"); } catch (e) {} }); } })();
+      (function () { var links = document.querySelectorAll(".home-link"); for (var i = 0; i < links.length; i++) { links[i].addEventListener("click", function (ev) { if (typeof sortedGroups !== "undefined" && sortedGroups.length) { ev.preventDefault(); try { sessionStorage.setItem("lumi-entered", "1"); } catch (e) {} var next = (gIndex + 1) % sortedGroups.length; location.href = "index.html?g=" + (next + 1); } else { try { sessionStorage.removeItem("lumi-entered"); } catch (e) {} } }); } })();
       // 觸控裝置上點一下信封先顯示打招呼，再點一下才寫信
       (function () {
         var mail = document.querySelector(".mail-icon");
