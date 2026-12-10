@@ -373,7 +373,7 @@
       <div class="head-inner">
         <a class="brand" href="#top">Lumi's…</a>
         <nav class="main-nav" aria-label="主導航">
-          <a class="nav-link" href="index.html">首頁</a>
+          <a class="nav-link home-link" href="index.html">首頁</a>
           <a class="nav-link" href="#photos">照片</a>
         </nav>
       </div>
@@ -384,7 +384,7 @@
         <h1>往期照片</h1>
         <nav class="year-nav" id="year-nav" aria-label="年份"></nav>
         <div class="hero-actions">
-          <a class="btn btn-ghost" href="index.html">回首頁</a>
+          <a class="btn btn-ghost home-link" href="index.html">回首頁</a>
         </div>
       </section>
 
@@ -732,6 +732,8 @@
         var v = document.querySelector(".foot-visits");
         if (v) v.style.display = "block";
       }
+      // 點「首頁」/「回首頁」回首頁時，清掉「已進入」標記，橫幅重新出現
+      (function () { var links = document.querySelectorAll(".home-link"); for (var i = 0; i < links.length; i++) { links[i].addEventListener("click", function () { try { sessionStorage.removeItem("lumi-entered"); } catch (e) {} }); } })();
       // 觸控裝置上點一下信封先顯示打招呼，再點一下才寫信
       (function () {
         var mail = document.querySelector(".mail-icon");
